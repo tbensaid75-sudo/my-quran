@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>test</title><pre id=o>...</pre><script src=quran.js></script><script>
+onAudio=onDl=function(){};
+(async()=>{var s=await(await fetch('web.js?x')).text();s=s.replace("window.Native={","window.W={info:info,clip:clip};window.Native={").replace(/if\('serviceWorker' in navigator\)\{var had[\s\S]*?\n \}\)\}\n|navigator\.serviceWorker\.register/g,m=>m.length<40?'(function(){return new Promise(function(){})})':'');
+document.head.appendChild(document.createElement('meta')).name='theme-color';(0,eval)(s);var R=[];
+for(const [id,k] of [[80,'mq_omar_kazabri_r1'],[16,'mq_laayoun_kouchi_r1']]){var bad=[],ok=0,br={},mx=0;
+const one=async s=>{try{var f=('00'+s).slice(-3),n=await W.info(k,f),j=await(await fetch('https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id)).json(),L=j[j.length-1],M=j[Math.floor(j.length/2)],d=(n.n-n.off)/n.bps,b=[];br[n.bps*8/1000]=(br[n.bps*8/1000]||0)+1;
+if(d<L.end_time/1000-1)b.push('duree '+d.toFixed(1)+'<'+L.end_time/1000);
+var a=new Audio();a.preload='metadata';var real=await new Promise(r=>{a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(-1);setTimeout(()=>r(-2),15000);a.src='https://cdn.mp3quran.net/audio/'+k.slice(3,-3).replace('_','-')+'/r1/'+f+'.mp3'});if(Math.abs(real-d)>.5)b.push('reel '+real.toFixed(1)+' calcul '+d.toFixed(1));
+if(M.end_time-M.start_time<60000){var u=await W.clip(k,f,M.start_time,M.end_time),c=new Audio(u);var q=await new Promise(r=>{c.onloadedmetadata=()=>r(c.duration);c.onerror=()=>r(-1)});var e=Math.abs(q-(M.end_time-M.start_time)/1000);mx=Math.max(mx,e);if(e>.3)b.push('extrait '+q+' attendu '+(M.end_time-M.start_time)/1000)}
+if(b.length)bad.push(s+'['+b.join(',')+']');else ok++}catch(e){bad.push(s+'['+e+']')}};
+for(let s=1;s<=114;s+=6)await Promise.all([0,1,2,3,4,5].filter(i=>s+i<=114).map(i=>one(s+i)));R.push(k+' ok='+ok+' debit='+JSON.stringify(br)+' ecart='+mx.toFixed(2)+' problemes: '+bad.join(' '))}
+document.getElementById('o').textContent=R.join('\n')+'\nFINI'})().catch(e=>document.getElementById('o').textContent='FINI '+e)
+</script>
