@@ -7,7 +7,7 @@ var S=gx('set',{lang:'fr',th:0,z:1,rec:0,lv:0,rep:3,sp:1}), last=gx('last',{s:93
 function save(){sx('set',S)}
 var TV=!!(N&&N.isTv()); if(TV){document.documentElement.classList.add('tv');document.body.classList.add('keys')}
 /* [cle, nom fr, nom ar, numero du minutage : present si une sourate = un seul fichier] */
-var REC=[['warsh_yassin_al_jazaery_64kbps','Yassin Al-Jazaery','ياسين الجزائري'],['warsh_ibrahim_aldosary_128kbps','Ibrahim Al-Dosary','إبراهيم الدوسري'],['mq_omar_kazabri_r1','Omar Al-Kazabri','عمر القزابري',80]];
+var REC=[['warsh_yassin_al_jazaery_64kbps','Yassin Al-Jazaery','ياسين الجزائري'],['warsh_ibrahim_aldosary_128kbps','Ibrahim Al-Dosary','إبراهيم الدوسري'],['mq_omar_kazabri_r1','Omar Al-Kazabri','عمر القزابري',80],['mq_laayoun_kouchi_r1','Laâyoun El Kouchi','العيون الكوشي',16]];
 if(!REC[S.rec])S.rec=0;
 var T={fr:{home:'Accueil',read:'Lire',mem:'Mémoriser',taj:'Tajwid',w:'Lecture de Warch',lv:['Adulte','Débutant','Enfant'],res:'Reprendre',go:'Continuer',L:'Lire et écouter',s114:'114 sourates',rv:'À réviser',of:'Verset {a} sur {n}',nv:'{n} versets',sn:'Sourate {s}, {n} versets',find:'Chercher une sourate',
  set:'Réglages',lang:'Langue des menus',th:'Apparence',ths:['Automatique','Clair','Sombre'],size:'Taille du texte',sizes:['Normale','Grande','Très grande'],reci:'Récitation',level:'Niveau',levels:['Texte continu, toutes les sourates','Un verset par ligne, texte plus grand, récitation plus lente','Sourates courtes, texte plus grand, passages de deux versets'],off:'Écouter sans Internet',offs:'Téléchargez une sourate avec le bouton en haut de sa page',none:'Aucune sourate téléchargée',del:'Supprimer',
@@ -85,7 +85,7 @@ function toggle(def){if(P.on){P.on=false;P.pa=true;if(N)N.pause();else if(web)we
 window.onAudio=function(ev,k){if(k!==P.tok)return;if(ev==='error'){P.on=false;P.pa=false;hi();toast(t('err'));return}
  if(ev==='paused'){P.on=false;P.pa=true;hi();return}
  if(cur().v==='reader'&&P.rep===1){P.flow=false;emit();return}
- if(P.i+1<P.q.length){P.i++;emit()}else if(P.loop||(cur().v==='reader'&&P.rep===2)){P.i=0;P.flow=false;emit()}else{P.on=false;P.pa=false;hi()}};
+ if(P.i+1<P.q.length){P.i++;emit()}else if(P.loop||(cur().v==='reader'&&P.rep===2)){P.i=0;P.flow=false;emit()}else{P.on=false;P.pa=false;var z=cur();if(z.v==='reader'){z.a=1;last={s:z.s,a:1};sx('last',last)}hi()}};
 function hi(scroll){var q=(P.on||P.pa)?P.q[P.i]:null,c=cur();
  [].forEach.call(document.querySelectorAll('[data-v]'),function(e){var a=+e.getAttribute('data-v');e.classList.toggle('cur',!!q&&a>=q[2]&&a<=q[3])});
  var b=$('pp');if(b)b.innerHTML=ic(P.on?'pause':'play')+(b.getAttribute('data-l')?'<span>'+(P.on?t('stop'):b.getAttribute('data-l'))+'</span>':'');
