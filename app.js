@@ -73,7 +73,7 @@ function timing(s,cb){var id=seg1();if(!id){cb(true);return}var k='tm_'+id+'_'+s
  if(N&&N.text){var c='c'+Math.random().toString(36).slice(2);CB[c]=done;N.text(u,c)}else fetch(u).then(function(r){return r.json()}).then(done,function(){cb(false)})}
 var CB={};window.onText=function(c,x){var f=CB[c];delete CB[c];if(f)f(x)};
 function tm(q){return TM['tm_'+seg1()+'_'+q[0]][q[1]-1]}
-function start(q,i,loop){P.q=q;P.i=i;P.loop=loop;P.on=true;P.pa=false;P.flow=false;P.s=q[i][0];var k=++P.tok;hi();timing(q[i][0],function(ok){if(k!==P.tok)return;if(ok)emit();else onAudio('error',k)})}
+function start(q,i,loop){P.q=q;P.i=i;P.loop=loop;P.on=true;P.pa=false;P.flow=false;P.s=q[i][0];var k=++P.tok;window.why='';hi();if(seg1()&&N&&N.prime&&!gx('tm_'+seg1()+'_'+q[i][0],null))N.prime(REC[S.rec][0],name(q[i]));timing(q[i][0],function(ok){if(k!==P.tok)return;if(ok)emit();else{if(N)N.stop();window.why='minutage';onAudio('error',k)}})}
 function emit(){var q=P.q[P.i];P.s=q[0];P.on=true;P.tok++;P.pa=false;var rec=REC[S.rec][0],sp=S.sp;
  if(seg1()){var nx=P.q[P.i+1],t=tm(q),rd=cur().v==='reader',co=!!(nx&&P.rep!==1&&nx[0]===q[0]&&nx[1]===q[1]+1),fl=!!P.flow;P.flow=co;
   N.playSeg(rec,name(q),rd&&P.i===0&&P.rep!==1&&q[1]===1?0:t[0],co?tm(nx)[0]:t[1],co,fl,sp,P.tok);hi(true);return}
@@ -82,7 +82,7 @@ function emit(){var q=P.q[P.i];P.s=q[0];P.on=true;P.tok++;P.pa=false;var rec=REC
  hi(true)}
 function halt(){if(P.on||P.pa){P.tok++;if(N)N.stop();else if(web)web.pause()}P.on=false;P.pa=false}
 function toggle(def){if(P.on){P.on=false;P.pa=true;if(N)N.pause();else if(web)web.pause();hi()}else if(P.pa){P.on=true;P.pa=false;if(N)N.resume();else if(web)web.play();hi()}else def()}
-window.onAudio=function(ev,k){if(k!==P.tok)return;if(ev==='error'){P.on=false;P.pa=false;hi();toast(t('err'));return}
+window.onAudio=function(ev,k){if(k!==P.tok)return;if(ev==='error'){P.on=false;P.pa=false;hi();toast(t('err')+(window.why?' ('+window.why+')':''));return}
  if(ev==='paused'){P.on=false;P.pa=true;hi();return}
  if(cur().v==='reader'&&P.rep===1){P.flow=false;emit();return}
  if(P.i+1<P.q.length){P.i++;emit()}else if(P.loop||(cur().v==='reader'&&P.rep===2)){P.i=0;P.flow=false;emit()}else{P.on=false;P.pa=false;var z=cur();if(z.v==='reader'){z.a=1;last={s:z.s,a:1};sx('last',last)}hi()}};
@@ -141,7 +141,7 @@ function words(s,a,on,fn){return Q[s-1].v[a-1].split(' ').map(function(w,i){retu
 V.lesson=function(){var c=cur(),x=TJ[c.i],ar=S.lang==='ar';return head(x[ar?2:1],t('les',{i:c.i+1}))+'<div class="main"><div class="list"><p style="margin-bottom:1rem">'+x[ar?4:3]+'</p><div class="tile" style="padding:.125rem .75rem">'+x[5].map(function(e,i){return el('ex1',i,'<span class="gold">'+ic('play')+'</span><div><div class="ar" style="font-size:1.75rem;line-height:1.85">'+words(e[0],e[1],e[2])+'</div><small style="text-align:end">'+nm(e[0])+', '+t('pa1',{a:e[1]}).toLowerCase()+'</small></div>','row')}).join('')+'</div></div></div><div class="foot">'+el('quiz','',t('ex'),'btn')+'</div>'};
 V.quiz=function(){var c=cur(),x=TJ[c.i],e=x[6][c.k],ar=S.lang==='ar';return head(x[ar?2:1],(c.k+1)+' / '+x[6].length)+'<div class="main"><div class="list"><p style="margin-bottom:1rem">'+t('exq')+'</p><div class="tile"><div class="ar q">'+words(e[0],e[1],e[2],function(w,i){return el('ans',i,w,'w '+(c.ok&&e[2].indexOf(i)>=0?'tj':c.no.indexOf(i)>=0?'bad':''),'span')})+'</div></div><p style="text-align:center;margin-top:1rem;min-height:1.6em" role="status">'+(c.ok?t('good'):c.no.length?t('badw'):'')+'</p></div></div><div class="foot">'+(c.ok?el('qn','',c.k+1<x[6].length?t('cont'):t('fin'),'btn'):'')+'</div>'};
 V.set=function(){var o=function(k,h){return '<div class="opt"><b>'+t(k)+'</b>'+h+'</div>'},dl=suras0().filter(full);
- return head(t('set'),'My Quran')+'<div class="main"><div class="list">'+o('lang',seg('lang',['Français','العربية'],S.lang==='ar'?1:0))+o('th',seg('ths',t('ths'),S.th))+o('level',seg('lv',t('lv'),S.lv)+'<small style="margin-top:.4rem">'+t('levels')[S.lv]+'</small>')+o('size',seg('z',t('sizes'),[1,1.2,1.45].indexOf(S.z)))+o('reci','<div class="tile" style="padding:.125rem .75rem">'+REC.map(function(r,i){return el('rec',i,'<div><b>'+r[S.lang==='ar'?2:1]+'</b></div>'+(i===S.rec?ic('ok','gold'):''),'row')}).join('')+'</div>')+
+ return head(t('set'),'My Quran 1.4')+'<div class="main"><div class="list">'+o('lang',seg('lang',['Français','العربية'],S.lang==='ar'?1:0))+o('th',seg('ths',t('ths'),S.th))+o('level',seg('lv',t('lv'),S.lv)+'<small style="margin-top:.4rem">'+t('levels')[S.lv]+'</small>')+o('size',seg('z',t('sizes'),[1,1.2,1.45].indexOf(S.z)))+o('reci','<div class="tile" style="padding:.125rem .75rem">'+REC.map(function(r,i){return el('rec',i,'<div><b>'+r[S.lang==='ar'?2:1]+'</b></div>'+(i===S.rec?ic('ok','gold'):''),'row')}).join('')+'</div>')+
  '<div class="tile"><b>'+t('off')+'</b><small>'+t('offs')+'</small>'+(dl.length?dl.map(function(s){return '<div class="row" style="padding:.2rem 0"><div>'+nm(s)+'</div>'+ib('del','del',t('del'),s)+'</div>'}).join(''):'<div class="mut" style="margin-top:.6rem">'+t('none')+'</div>')+'</div><small style="margin-top:1rem">'+t('src')+'</small></div></div>'+tabs('')};
 function suras0(){var r=[];for(var i=1;i<=114;i++)r.push(i);return r}
 /* ---------- rendu ---------- */
