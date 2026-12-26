@@ -6,17 +6,19 @@ function sx(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var S=gx('set',{lang:'fr',th:0,z:1,rec:0,lv:0,rep:3,sp:1}), last=gx('last',{s:93,a:1}), mem=gx('mem',{}), les=gx('les',{});
 function save(){sx('set',S)}
 var TV=!!(N&&N.isTv()); if(TV){document.documentElement.classList.add('tv');document.body.classList.add('keys')}
-var REC=[['warsh_yassin_al_jazaery_64kbps','Yassin Al-Jazaery','ياسين الجزائري'],['warsh_ibrahim_aldosary_128kbps','Ibrahim Al-Dosary','إبراهيم الدوسري']];
+/* [cle, nom fr, nom ar, numero du minutage : present si une sourate = un seul fichier] */
+var REC=[['warsh_yassin_al_jazaery_64kbps','Yassin Al-Jazaery','ياسين الجزائري'],['warsh_ibrahim_aldosary_128kbps','Ibrahim Al-Dosary','إبراهيم الدوسري'],['mq_omar_kazabri_r1','Omar Al-Kazabri','عمر القزابري',80]];
+if(!REC[S.rec])S.rec=0;
 var T={fr:{home:'Accueil',read:'Lire',mem:'Mémoriser',taj:'Tajwid',w:'Lecture de Warch',lv:['Adulte','Débutant','Enfant'],res:'Reprendre',go:'Continuer',L:'Lire et écouter',s114:'114 sourates',rv:'À réviser',of:'Verset {a} sur {n}',nv:'{n} versets',sn:'Sourate {s}, {n} versets',find:'Chercher une sourate',
  set:'Réglages',lang:'Langue des menus',th:'Apparence',ths:['Automatique','Clair','Sombre'],size:'Taille du texte',sizes:['Normale','Grande','Très grande'],reci:'Récitation',level:'Niveau',levels:['Texte continu, toutes les sourates','Un verset par ligne, texte plus grand, récitation plus lente','Sourates courtes, texte plus grand, passages de deux versets'],off:'Écouter sans Internet',offs:'Téléchargez une sourate avec le bouton en haut de sa page',none:'Aucune sourate téléchargée',del:'Supprimer',
- dl:'Téléchargement',dld:'Disponible sans Internet',dlq:'Sourate supprimée du téléphone',dle:'Téléchargement interrompu. Vérifiez la connexion Internet.',err:'Récitation indisponible. Vérifiez la connexion Internet ou téléchargez la sourate.',
+ dl:'Téléchargement',big:'Environ {n} Mo : préférez le Wi-Fi et gardez l’application ouverte.',dld:'Disponible sans Internet',dlq:'Sourate supprimée du téléphone',dle:'Téléchargement interrompu. Vérifiez la connexion Internet.',err:'Récitation indisponible. Vérifiez la connexion Internet ou téléchargez la sourate.',
  r0:'Lecture simple',r1:'Verset répété',r2:'Sourate répétée',pas:'Versets {a} à {b}',pa1:'Verset {a}',steps:['Écouter','Répéter','Réciter'],times:'Répéter chaque verset',step:'Étape {i} sur 5',m0:'texte complet',m1:'quelques mots masqués',m2:'une partie des mots est masquée',m3:'presque tout est masqué',m4:'récitez de mémoire',tap:'Touchez un mot pour le révéler',rel:'Réécouter',play:'Écouter',stop:'Arrêter',no:'À revoir',yes:'Je le sais',ok:'Passage appris',next:'Passage suivant',back:'Retour',lrn:'Sourates apprises : {n}',part:'{i} passages sur {n}',due0:'Rien à réviser aujourd’hui',due:'Passages à revoir : {n}',duet:'Les passages appris reviennent ici après 1, 3, 7, 14 puis 30 jours.',
- les:'Leçon {i}',ex:'M’exercer',exq:'Touchez un mot où la règle s’applique',good:'Exact',badw:'Pas ici. Essayez un autre mot.',cont:'Continuer',fin:'Leçon terminée',warn:'Ces leçons aident à démarrer. Elles ne remplacent pas un enseignant.',done:'Leçons terminées : {n} sur {m}',src:'Texte : Complexe du Roi Fahd, lecture de Warch. Récitations : EveryAyah.'},
+ les:'Leçon {i}',ex:'M’exercer',exq:'Touchez un mot où la règle s’applique',good:'Exact',badw:'Pas ici. Essayez un autre mot.',cont:'Continuer',fin:'Leçon terminée',warn:'Ces leçons aident à démarrer. Elles ne remplacent pas un enseignant.',done:'Leçons terminées : {n} sur {m}',src:'Texte : Complexe du Roi Fahd, lecture de Warch. Récitations : EveryAyah et MP3Quran.'},
 ar:{home:'الرئيسية',read:'القراءة',mem:'الحفظ',taj:'التجويد',w:'رواية ورش عن نافع',lv:['بالغ','مبتدئ','طفل'],res:'آخر قراءة',go:'متابعة',L:'قراءة واستماع',s114:'114 سورة',rv:'مراجعة اليوم',of:'الآية {a} من {n}',nv:'عدد الآيات: {n}',sn:'السورة {s}، عدد الآيات: {n}',find:'ابحث عن سورة',
  set:'الإعدادات',lang:'لغة القوائم',th:'المظهر',ths:['تلقائي','فاتح','داكن'],size:'حجم النص',sizes:['عادي','كبير','كبير جدا'],reci:'القارئ',level:'المستوى',levels:['نص متصل وجميع السور','آية في كل سطر ونص أكبر وتلاوة أبطأ','سور قصيرة ونص أكبر ومقاطع من آيتين'],off:'الاستماع بدون إنترنت',offs:'حمّل السورة بالزر الموجود أعلى صفحتها',none:'لا توجد سور محمّلة',del:'حذف',
- dl:'جار التحميل',dld:'متاحة بدون إنترنت',dlq:'حُذفت التلاوة من الجهاز',dle:'توقف التحميل. تحقق من الاتصال بالإنترنت.',err:'التلاوة غير متاحة. تحقق من الإنترنت أو حمّل السورة.',
+ dl:'جار التحميل',big:'حوالي {n} ميغابايت: يفضل استعمال الواي فاي مع إبقاء التطبيق مفتوحا.',dld:'متاحة بدون إنترنت',dlq:'حُذفت التلاوة من الجهاز',dle:'توقف التحميل. تحقق من الاتصال بالإنترنت.',err:'التلاوة غير متاحة. تحقق من الإنترنت أو حمّل السورة.',
  r0:'قراءة عادية',r1:'تكرار الآية',r2:'تكرار السورة',pas:'الآيات {a} إلى {b}',pa1:'الآية {a}',steps:['استماع','تكرار','تسميع'],times:'تكرار كل آية',step:'المرحلة {i} من 5',m0:'النص كامل',m1:'بعض الكلمات مخفية',m2:'جزء من الكلمات مخفي',m3:'معظم الكلمات مخفية',m4:'سمّع من حفظك',tap:'المس كلمة لإظهارها',rel:'إعادة الاستماع',play:'استماع',stop:'إيقاف',no:'أراجعها',yes:'حفظتها',ok:'تم حفظ المقطع',next:'المقطع التالي',back:'رجوع',lrn:'السور المحفوظة: {n}',part:'{i} من {n} مقاطع',due0:'لا مراجعة اليوم',due:'مقاطع للمراجعة: {n}',duet:'تعود المقاطع المحفوظة هنا بعد 1 ثم 3 ثم 7 ثم 14 ثم 30 يوما.',
- les:'الدرس {i}',ex:'تمرين',exq:'المس كلمة تنطبق عليها القاعدة',good:'صحيح',badw:'ليس هنا. جرّب كلمة أخرى.',cont:'متابعة',fin:'انتهى الدرس',warn:'هذه الدروس للبداية ولا تغني عن التلقي من معلم.',done:'الدروس المنجزة: {n} من {m}',src:'النص: مجمع الملك فهد، رواية ورش. التلاوات: EveryAyah.'}};
+ les:'الدرس {i}',ex:'تمرين',exq:'المس كلمة تنطبق عليها القاعدة',good:'صحيح',badw:'ليس هنا. جرّب كلمة أخرى.',cont:'متابعة',fin:'انتهى الدرس',warn:'هذه الدروس للبداية ولا تغني عن التلقي من معلم.',done:'الدروس المنجزة: {n} من {m}',src:'النص: مجمع الملك فهد، رواية ورش. التلاوات: EveryAyah و MP3Quran.'}};
 function t(k,o){var s=T[S.lang][k];if(o)for(var x in o)s=s.replace('{'+x+'}',o[x]);return s}
 var I={back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',prev:'<path d="M18 6l-8 6 8 6zM6 6v12"/>',next:'<path d="M6 6l8 6-8 6zM18 6v12"/>',rep:'<path d="M4 11a6 6 0 016-6h9M16 2l3 3-3 3M20 13a6 6 0 01-6 6H5M8 22l-3-3 3-3"/>',book:'<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',mem:'<path d="M5 4h14v16l-7-4-7 4z"/>',taj:'<path d="M4 7h16M4 12h10M4 17h13"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',ok:'<path d="M5 13l4 4L19 7"/>',chev:'<path d="M9 5l7 7-7 7"/>',aa:'<path d="M3 18l5-12 5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',moon:'<path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>'}
@@ -58,12 +60,23 @@ function day(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffs
 function due(){var r=[],d=day();for(var s in mem)for(var k in mem[s].p){var p=mem[s].p[k];if(p.l>0&&p.d<=d)r.push([+s,+k])}return r}
 function mark(s,i,ok,rev){if(!mem[s])mem[s]={z:size(),p:{}};var p=mem[s].p[i]||{l:0,d:0};if(ok){p.l=Math.min(5,p.l+1);p.d=day()+[1,3,7,14,30][p.l-1]}else{p.l=rev?1:p.l;p.d=day()+1}mem[s].p[i]=p;sx('mem',mem)}
 /* ---------- audio ---------- */
-function files(s){var f=Q[s-1].f;if(f)return f;var r=[];for(var i=1;i<=Q[s-1].v.length;i++)r.push([i,i,i]);return r}
+function seg1(){return REC[S.rec][3]}
+function files(s){var f=Q[s-1].f;if(f&&!seg1())return f;var r=[];for(var i=1;i<=Q[s-1].v.length;i++)r.push([i,i,i]);return r}
 function span(s,a,b){return files(s).filter(function(f){return f[2]>=a&&f[1]<=b})}
 var P={q:[],i:0,on:false,tok:0,rep:0,s:0},web=null;
-function name(q){return p3(q[0])+p3(q[1])}
-function start(q,i,loop){P.q=q;P.i=i;P.loop=loop;P.on=true;emit()}
+function name(q){return seg1()?p3(q[0]):p3(q[0])+p3(q[1])}
+/* minutage des versets (recitations d'un seul fichier par sourate) */
+var TM={};
+function parse(x,s){var r=[],j=typeof x==='string'?JSON.parse(x):x;j.forEach(function(e){if(e.ayah>0)r[e.ayah-1]=[+e.start_time,+e.end_time]});var n=Q[s-1].v.length;if(r.length!==n)throw 0;for(var i=0;i<n;i++)if(!r[i]||r[i][1]<=r[i][0])throw 0;return r}
+function timing(s,cb){var id=seg1();if(!id){cb(true);return}var k='tm_'+id+'_'+s;if(!TM[k])TM[k]=gx(k,null);if(TM[k]){cb(true);return}
+ var u='https://www.mp3quran.net/api/v3/ayat_timing?surah='+s+'&read='+id,done=function(x){try{TM[k]=parse(x,s);sx(k,TM[k]);cb(true)}catch(e){cb(false)}};
+ if(N&&N.text){var c='c'+Math.random().toString(36).slice(2);CB[c]=done;N.text(u,c)}else fetch(u).then(function(r){return r.json()}).then(done,function(){cb(false)})}
+var CB={};window.onText=function(c,x){var f=CB[c];delete CB[c];if(f)f(x)};
+function tm(q){return TM['tm_'+seg1()+'_'+q[0]][q[1]-1]}
+function start(q,i,loop){P.q=q;P.i=i;P.loop=loop;P.on=true;P.pa=false;P.flow=false;P.s=q[i][0];var k=++P.tok;hi();timing(q[i][0],function(ok){if(k!==P.tok)return;if(ok)emit();else onAudio('error',k)})}
 function emit(){var q=P.q[P.i];P.s=q[0];P.on=true;P.tok++;P.pa=false;var rec=REC[S.rec][0],sp=S.sp;
+ if(seg1()){var nx=P.q[P.i+1],t=tm(q),rd=cur().v==='reader',co=!!(nx&&P.rep!==1&&nx[0]===q[0]&&nx[1]===q[1]+1),fl=!!P.flow;P.flow=co;
+  N.playSeg(rec,name(q),rd&&P.i===0&&P.rep!==1&&q[1]===1?0:t[0],co?tm(nx)[0]:t[1],co,fl,sp,P.tok);hi(true);return}
  if(N){N.play(rec,name(q),sp,P.tok);var n=P.q[P.i+1];if(n&&P.rep!==1)N.preload(rec,name(n))}
  else{if(web)web.pause();web=new Audio('https://everyayah.com/data/warsh/'+rec+'/'+name(q)+'.mp3');web.playbackRate=sp;var k=P.tok;web.onended=function(){onAudio('end',k)};web.onerror=function(){onAudio('error',k)};web.play().catch(function(){})}
  hi(true)}
@@ -71,8 +84,8 @@ function halt(){if(P.on||P.pa){P.tok++;if(N)N.stop();else if(web)web.pause()}P.o
 function toggle(def){if(P.on){P.on=false;P.pa=true;if(N)N.pause();else if(web)web.pause();hi()}else if(P.pa){P.on=true;P.pa=false;if(N)N.resume();else if(web)web.play();hi()}else def()}
 window.onAudio=function(ev,k){if(k!==P.tok)return;if(ev==='error'){P.on=false;P.pa=false;hi();toast(t('err'));return}
  if(ev==='paused'){P.on=false;P.pa=true;hi();return}
- if(cur().v==='reader'&&P.rep===1){emit();return}
- if(P.i+1<P.q.length){P.i++;emit()}else if(P.loop||(cur().v==='reader'&&P.rep===2)){P.i=0;emit()}else{P.on=false;P.pa=false;hi()}};
+ if(cur().v==='reader'&&P.rep===1){P.flow=false;emit();return}
+ if(P.i+1<P.q.length){P.i++;emit()}else if(P.loop||(cur().v==='reader'&&P.rep===2)){P.i=0;P.flow=false;emit()}else{P.on=false;P.pa=false;hi()}};
 function hi(scroll){var q=(P.on||P.pa)?P.q[P.i]:null,c=cur();
  [].forEach.call(document.querySelectorAll('[data-v]'),function(e){var a=+e.getAttribute('data-v');e.classList.toggle('cur',!!q&&a>=q[2]&&a<=q[3])});
  var b=$('pp');if(b)b.innerHTML=ic(P.on?'pause':'play')+(b.getAttribute('data-l')?'<span>'+(P.on?t('stop'):b.getAttribute('data-l'))+'</span>':'');
@@ -82,7 +95,8 @@ function playRead(){var c=cur(),fs=files(c.s),i=0;while(i<fs.length-1&&fs[i][2]<
 /* ---------- telechargements ---------- */
 var D={};
 function have(s){return N?N.count(REC[S.rec][0],p3(s)):0}
-function full(s){return have(s)>=files(s).length}
+function need(s){return seg1()?1:files(s).length}
+function full(s){return have(s)>=need(s)}
 window.onDl=function(rec,s,n,tot,st){if(st==='err'){delete D[s];toast(t('dle'))}else if(st==='done'){delete D[s];toast(nm(+s)+' : '+t('dld').toLowerCase())}else if(st==='stop')delete D[s];else D[s]=Math.round(n*100/tot);
  var c=cur();if(c.v==='reader'&&c.s===+s){var b=$('dl');if(b)b.outerHTML=dlb(c.s)}else if(c.v==='set')render()};
 function dlb(s){var q=D[s];return '<div id="dl" data-a="dl" data-g="'+s+'" class="ib '+(q===undefined&&full(s)?'gold':'')+'" role="button" aria-label="'+t('off')+'">'+(q!==undefined?q+'%':ic(full(s)?'ok':'dl'))+'</div>'}
@@ -120,7 +134,7 @@ function words(s,a,on,fn){return Q[s-1].v[a-1].split(' ').map(function(w,i){retu
 V.lesson=function(){var c=cur(),x=TJ[c.i],ar=S.lang==='ar';return head(x[ar?2:1],t('les',{i:c.i+1}))+'<div class="main"><div class="list"><p style="margin-bottom:1rem">'+x[ar?4:3]+'</p><div class="tile" style="padding:.125rem .75rem">'+x[5].map(function(e,i){return el('ex1',i,'<span class="gold">'+ic('play')+'</span><div><div class="ar" style="font-size:1.75rem;line-height:1.85">'+words(e[0],e[1],e[2])+'</div><small style="text-align:end">'+nm(e[0])+', '+t('pa1',{a:e[1]}).toLowerCase()+'</small></div>','row')}).join('')+'</div></div></div><div class="foot">'+el('quiz','',t('ex'),'btn')+'</div>'};
 V.quiz=function(){var c=cur(),x=TJ[c.i],e=x[6][c.k],ar=S.lang==='ar';return head(x[ar?2:1],(c.k+1)+' / '+x[6].length)+'<div class="main"><div class="list"><p style="margin-bottom:1rem">'+t('exq')+'</p><div class="tile"><div class="ar q">'+words(e[0],e[1],e[2],function(w,i){return el('ans',i,w,'w '+(c.ok&&e[2].indexOf(i)>=0?'tj':c.no.indexOf(i)>=0?'bad':''),'span')})+'</div></div><p style="text-align:center;margin-top:1rem;min-height:1.6em" role="status">'+(c.ok?t('good'):c.no.length?t('badw'):'')+'</p></div></div><div class="foot">'+(c.ok?el('qn','',c.k+1<x[6].length?t('cont'):t('fin'),'btn'):'')+'</div>'};
 V.set=function(){var o=function(k,h){return '<div class="opt"><b>'+t(k)+'</b>'+h+'</div>'},dl=suras0().filter(full);
- return head(t('set'),'My Quran')+'<div class="main"><div class="list">'+o('lang',seg('lang',['Français','العربية'],S.lang==='ar'?1:0))+o('th',seg('ths',t('ths'),S.th))+o('level',seg('lv',t('lv'),S.lv)+'<small style="margin-top:.4rem">'+t('levels')[S.lv]+'</small>')+o('size',seg('z',t('sizes'),[1,1.2,1.45].indexOf(S.z)))+o('reci',seg('rec',REC.map(function(r){return r[S.lang==='ar'?2:1]}),S.rec))+
+ return head(t('set'),'My Quran')+'<div class="main"><div class="list">'+o('lang',seg('lang',['Français','العربية'],S.lang==='ar'?1:0))+o('th',seg('ths',t('ths'),S.th))+o('level',seg('lv',t('lv'),S.lv)+'<small style="margin-top:.4rem">'+t('levels')[S.lv]+'</small>')+o('size',seg('z',t('sizes'),[1,1.2,1.45].indexOf(S.z)))+o('reci','<div class="tile" style="padding:.125rem .75rem">'+REC.map(function(r,i){return el('rec',i,'<div><b>'+r[S.lang==='ar'?2:1]+'</b></div>'+(i===S.rec?ic('ok','gold'):''),'row')}).join('')+'</div>')+
  '<div class="tile"><b>'+t('off')+'</b><small>'+t('offs')+'</small>'+(dl.length?dl.map(function(s){return '<div class="row" style="padding:.2rem 0"><div>'+nm(s)+'</div>'+ib('del','del',t('del'),s)+'</div>'}).join(''):'<div class="mut" style="margin-top:.6rem">'+t('none')+'</div>')+'</div><small style="margin-top:1rem">'+t('src')+'</small></div></div>'+tabs('')};
 function suras0(){var r=[];for(var i=1;i<=114;i++)r.push(i);return r}
 /* ---------- rendu ---------- */
@@ -132,6 +146,7 @@ function render(fresh){var c=cur(),m=document.querySelector('.main'),y=m&&!fresh
  var w0=$('where0');if(w0)w0.textContent=full(c.s)?t('dld'):'';
  var f=$('find');if(f)f.oninput=function(){c.q=f.value;$('lst').innerHTML=F[c.v]()};
  if(P.on||P.pa)hi();
+ if(fresh&&seg1()&&/reader|pass/.test(c.v))timing(c.s,function(){});
  if(document.body.classList.contains('keys')){var z=k&&app.querySelector('[data-a="'+k[0]+'"][data-g="'+k[1]+'"]');focusTo(z||first())}}
 function first(){var c=cur().v;return (c==='home'&&app.querySelector('[data-a=cont]'))||(/reader|pass/.test(c)&&$('pp'))||app.querySelector('.foot [data-a]')||app.querySelector('.main [data-a]')||app.querySelector('[data-a]')}
 var tt;function toast(x){var e=$('toast');e.textContent=x;e.className='on';clearTimeout(tt);tt=setTimeout(function(){e.className=''},3200)}
@@ -143,7 +158,7 @@ var SP=[1,1.25,.75],A={
  from:function(g){var c=cur();c.a=+g;playRead();},pp:function(){toggle(playRead)},
  step:function(g){var c=cur(),n=Q[c.s-1].v.length,was=P.on;var f=files(c.s),i=0;while(i<f.length-1&&f[i][2]<c.a)i++;i+=+g;if(i<0||i>=f.length)return;c.a=Math.max(1,f[i][1]);if(+g<0&&f[i][2]>=1&&f[i][1]!==f[i][2])c.a=f[i][1];last={s:c.s,a:c.a};sx('last',last);if(was||P.pa){start(f.map(function(q){return [c.s,q[0],q[1],q[2]]}),i)}else{$('where').textContent=t('of',{a:c.a,n:n});var e=document.querySelector('[data-v="'+c.a+'"]');if(e){e.scrollIntoView({block:'center'});}}},
  rep:function(){P.rep=(P.rep+1)%3;toast(t('r'+P.rep));render()},sp:function(){S.sp=SP[(SP.indexOf(S.sp)+1)%3];save();if(N)N.speed(S.sp);else if(web)web.playbackRate=S.sp;render()},
- dl:function(g){g=+g;if(!N)return;if(D[g]!==undefined){N.cancel();return}if(full(g)){toast(t('dld'));return}D[g]=0;N.download(REC[S.rec][0],g,JSON.stringify(files(g).map(function(f){return p3(g)+p3(f[0])})));$('dl').outerHTML=dlb(g);if(document.body.classList.contains('keys'))focusTo($('dl'))},
+ dl:function(g){g=+g;if(!N)return;if(D[g]!==undefined){N.cancel();return}if(full(g)){toast(t('dld'));return}D[g]=0;N.download(REC[S.rec][0],g,JSON.stringify(seg1()?[p3(g)]:files(g).map(function(f){return p3(g)+p3(f[0])})));timing(g,function(ok){if(ok&&seg1()){var z=tm([g,Q[g-1].v.length])[1]*16/1e6;if(z>20)toast(t('big',{n:Math.round(z)}))}});$('dl').outerHTML=dlb(g);if(document.body.classList.contains('keys'))focusTo($('dl'))},
  del:function(g){if(N)N.remove(REC[S.rec][0],p3(+g));toast(t('dlq'));render()},
  msura:function(g){go('msura',{s:+g})},pass:function(g){go('pass',{s:cur().s,i:+g,tab:0,st:0,sh:{}})},
  revp:function(g){g=g.split('_');go('pass',{s:+g[0],i:+g[1],tab:2,st:4,sh:{},rev:1})},

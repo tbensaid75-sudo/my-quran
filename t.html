@@ -1,8 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>test</title><pre id=o></pre><script>
-var o=document.getElementById('o');function p(x){o.textContent+=x+'\n'}
-fetch('https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=80').then(r=>r.json()).then(j=>p('timing OK '+j.length+' '+JSON.stringify(j.map(x=>[x.ayah,x.start_time,x.end_time])))).catch(e=>p('timing ECHEC '+e));
-[1,2,112].forEach(s=>{var u='https://cdn.mp3quran.net/audio/omar-kazabri/r1/'+('00'+s).slice(-3)+'.mp3';
-fetch(u,{headers:{Range:'bytes=0-99'}}).then(r=>p('range '+s+' '+r.status+' '+r.headers.get('content-range'))).catch(e=>p('range ECHEC '+s+' '+e));
-fetch(u,{method:'HEAD'}).then(r=>p('head '+s+' '+r.status+' taille '+r.headers.get('content-length'))).catch(e=>p('head ECHEC '+s+' '+e));
-var a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>{p('audio '+s+' duree '+a.duration);if(s==112){a.currentTime=5;a.onseeked=()=>p('seek '+a.currentTime)}};a.onerror=()=>p('audio ECHEC '+s);a.src=u});
-</script>
