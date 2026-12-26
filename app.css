@@ -40,6 +40,7 @@ svg.i{width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .w{border-radius:.45rem}
 .tj{color:var(--tj)}.bad{color:var(--mut);text-decoration:line-through}
 .foot{flex:none;padding:.25rem 1.25rem 1rem;max-width:48rem;width:100%;margin:0 auto}.foot .btn+.btn,.foot .btn+.g2{margin-top:.625rem}.foot .g2 .btn{margin:0}
+.join{margin:0 0 .75rem}.join .js{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.6rem 0 .75rem}.jr>span{font-size:.875rem;color:var(--mut);display:block;text-align:center}.jc{display:flex;align-items:center;justify-content:space-between}.jc b{font-size:1.35rem;min-width:2ch;text-align:center}.jc .ib{border:1px solid var(--line)}.off{opacity:.35}
 .opt{margin-bottom:1.25rem}.opt>b{display:block;margin-bottom:.5rem}
 p{font-size:1rem;line-height:1.55}
 #toast{position:absolute;left:50%;bottom:6.5rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:.75rem;font-size:.9rem;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
